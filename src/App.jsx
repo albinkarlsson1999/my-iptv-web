@@ -10,6 +10,7 @@ export default function App() {
 
   const [channels, setChannels] = useState([]);
   const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState(new Set());
 
   useEffect(() => {
     fetchPlaylist().then(text => {
@@ -17,18 +18,29 @@ export default function App() {
       setChannels(all.filter((channel) => channel.country === "SE"));
     });
 
-    fetchSelectedIds().then((ids) => console.log(ids));
+    fetchSelectedIds().then((ids) => setSelected(new Set(ids)));
   }, [])
 
   const visible = channels.filter((channel) =>
       channel.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  function toggleChannel(id) {
+    const next = new Set(selected);
+    if (next.has(id)) {
+      next.remove(id);
+    } else {
+      next.add(id);
+    }
+    setSelected(next);
+  }
+
+
   return (
       <main>
       <h1>My IPTV</h1>
         <SearchBar value={search} onChange={setSearch} />
-        <ChannelList channels={visible} />
+        <ChannelList selected={selected} channels={visible} onToggle={toggleChannel} />
       </main>
   )
 }

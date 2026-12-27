@@ -1,10 +1,17 @@
-export default function ChannelList({channels}) {
+export default function ChannelList({channels, selected, onToggle}) {
     return (
         <ul>
             {channels.map((channel, index) => (
                 <li key={`${channel.id}-${index}`}>
-                    <img src={channel.logo} alt={`${channel.name} logo`} width="48" height="48" loading="lazy"></img>
-                    <h2>{channel.name}</h2>
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={selected.has(channel.id)}
+                            onChange={() => onToggle(channel.id)}
+                        />
+                        <img src={channel.logo} alt="" width="48" height="48" loading="lazy"/>
+                        <span>{channel.name}</span>
+                    </label>
                 </li>
             ))}
         </ul>
