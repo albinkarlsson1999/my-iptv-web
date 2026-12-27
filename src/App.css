@@ -185,4 +185,7 @@
 
 li img {
   object-fit: contain;
+  background: #ddd;
+  border-radius: 6px;
+  padding: 4px;
 }
