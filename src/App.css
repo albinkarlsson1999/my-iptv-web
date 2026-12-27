@@ -182,3 +182,7 @@
     border-right-color: var(--border);
   }
 }
+
+li img {
+  object-fit: contain;
+}

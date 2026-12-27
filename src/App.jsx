@@ -1,3 +1,4 @@
+import "./App.css"
 import { useEffect, useState } from "react";
 import { fetchPlaylist } from "./api/iptvOrg.js";
 import parsePlaylist from "./utils/parsePlaylist.js";
