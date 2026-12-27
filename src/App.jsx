@@ -24,10 +24,12 @@ export default function App() {
     fetchPlaylist().then(text => {
       setChannels(parsePlaylist(text));
     });
-    fetchSelectedIds().then((ids) => {
-      setSelected(new Set(ids));
-      setLoaded(true);
-    });
+    fetchSelectedIds(token)
+        .then((ids) => {
+          setSelected(new Set(ids));
+          setLoaded(true);
+        })
+        .catch((error) => setStatus(error.message));
     fetchCountries().then(setCountryList);
   }, [])
 
