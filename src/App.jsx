@@ -19,12 +19,13 @@ export default function App() {
   const [status, setStatus] = useState("");
   const [countries, setCountries] = useState(new Set(["SE"]));
   const [countryList, setCountryList] = useState([]);
+  const [repo, setRepo] = useState(() => localStorage.getItem("repo") ?? "albinkarlsson1999/my-iptv");
 
   useEffect(() => {
     fetchPlaylist().then(text => {
       setChannels(parsePlaylist(text));
     });
-    fetchSelectedIds(token)
+    fetchSelectedIds(repo, token)
         .then((ids) => {
           setSelected(new Set(ids));
           setLoaded(true);
@@ -73,7 +74,7 @@ export default function App() {
   async function save() {
     setStatus("Saving...")
     try {
-      await saveSelectedIds(selected, token);
+      await saveSelectedIds(repo, selected, token);
       setStatus("Saved!");
     } catch (err) {
       setStatus(err.message);

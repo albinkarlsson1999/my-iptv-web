@@ -1,8 +1,7 @@
 import { updateChannelsFile } from "../utils/channelsFile.js";
 
-const REPO = import.meta.env.VITE_REPO ?? "albinkarlsson1999/my-iptv";
-const CHANNELS_URL = `https://raw.githubusercontent.com/${REPO}/main/channels.txt`;
-const API_URL = `https://api.github.com/repos/${REPO}/contents/channels.txt`;
+const channelsUrl = (repo) => `https://raw.githubusercontent.com/${repo}/main/channels.txt`;
+const apiUrl = (repo) => `https://api.github.com/repos/${repo}/contents/channels.txt`;
 
 function headers(token) {
     return {
@@ -12,8 +11,8 @@ function headers(token) {
 }
 
 // Always up to date, but needs a token
-async function fetchFile(token) {
-    const response = await fetch(API_URL, { headers: headers(token), cache: "no-store" });
+async function fetchFile(repo, token) {
+    const response = await fetch(apiUrl(repo), { headers: headers(token), cache: "no-store" });
     if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
     const file = await response.json();
 
@@ -21,14 +20,14 @@ async function fetchFile(token) {
 }
 
 // Works without a token, but can be a few minutes old
-async function fetchPublicText() {
-    const response = await fetch(CHANNELS_URL);
+async function fetchPublicText(repo) {
+    const response = await fetch(channelsUrl(repo));
     if (!response.ok) throw new Error("Could not load channels.txt");
     return response.text();
 }
 
-export async function fetchSelectedIds(token) {
-    const text = token ? (await fetchFile(token)).text : await fetchPublicText();
+export async function fetchSelectedIds(repo, token) {
+    const text = token ? (await fetchFile(repo, token)).text : await fetchPublicText(repo);
 
     return text
         .split("\n")
@@ -36,12 +35,12 @@ export async function fetchSelectedIds(token) {
         .filter((line) => line.length > 0 && !line.startsWith("#"));
 }
 
-export async function saveSelectedIds(selected, token) {
-    const file = await fetchFile(token);
+export async function saveSelectedIds(repo, selected, token) {
+    const file = await fetchFile(repo, token);
     const newText = updateChannelsFile(file.text, selected);
     if (newText === file.text) return;
 
-    const response = await fetch(API_URL, {
+    const response = await fetch(apiUrl(repo), {
         method: "PUT",
         headers: headers(token),
         body: JSON.stringify({
