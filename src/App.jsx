@@ -46,12 +46,24 @@ export default function App() {
     localStorage.setItem("token", value);
   }
 
+  async function save() {
+    setStatus("Saving...")
+    try {
+      await saveSelectedIds(selected, token);
+      setSelected(selected);
+    } catch (err) {
+      setStatus(err.message);
+    }
+  }
+
 
   return (
       <main>
       <h1>My IPTV</h1>
         <Settings token={token} onChange={changeToken} />
         <SearchBar value={search} onChange={setSearch} />
+        <button onClick={save} disabled={!loaded || !token}>Save</button>
+        <p>{status}</p>
         <ChannelList selected={selected} channels={visible} onToggle={toggleChannel} />
       </main>
   )
