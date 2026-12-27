@@ -1,16 +1,31 @@
-# React + Vite
+# my-iptv-web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pick IPTV channels from [iptv-org](https://github.com/iptv-org/iptv) in your browser and save them to your own [my-iptv](https://github.com/albinkarlsson1999/my-iptv) playlist.
 
-Currently, two official plugins are available:
+**[Open the app](https://albinkarlsson1999.github.io/my-iptv-web/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Screenshot of the channel list](screenshot.png)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Create your own playlist repo from the [my-iptv](https://github.com/albinkarlsson1999/my-iptv) template. It can be private.
+2. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with:
+   - **Repository access:** only your playlist repo
+   - **Permissions:** Contents, read and write
+3. Open the app, expand **Settings** and enter your repo (`username/repo`) and token.
+4. Reload the page, pick your channels and press **Save**.
 
-## Expanding the ESLint configuration
+## How it works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The app commits your selection to `channels.txt` through the GitHub API. That starts a GitHub Action in your repo, which builds the new playlist. There is no backend.
+
+Your token is stored in your browser and is only sent to GitHub. Don't use the app on a shared computer.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Built with React and Vite.
