@@ -15,11 +15,11 @@ export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem("token") ?? "");
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState("");
+  const [countries, setCountries] = useState(new Set(["SE"]));
 
   useEffect(() => {
     fetchPlaylist().then(text => {
-      const all = parsePlaylist(text);
-      setChannels(all.filter((channel) => channel.country === "SE"));
+      setChannels(parsePlaylist(text));
     });
     fetchSelectedIds().then((ids) => {
       setSelected(new Set(ids));
@@ -28,6 +28,7 @@ export default function App() {
   }, [])
 
   const visible = channels.filter((channel) =>
+      countries.has(channel.country) &&
       channel.name.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -64,7 +65,7 @@ export default function App() {
         <SearchBar value={search} onChange={setSearch} />
         <button onClick={save} disabled={!loaded || !token}>Save</button>
         <p>{status}</p>
-        <ChannelList selected={selected} channels={visible} onToggle={toggleChannel} />
+        <ChannelList selected={selected} channels={visible.slice(0,200)} onToggle={toggleChannel} />
       </main>
   )
 }
