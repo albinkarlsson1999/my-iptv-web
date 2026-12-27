@@ -50,7 +50,7 @@ export default function App() {
     setStatus("Saving...")
     try {
       await saveSelectedIds(selected, token);
-      setSelected(selected);
+      setStatus("Saved!");
     } catch (err) {
       setStatus(err.message);
     }
