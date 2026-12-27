@@ -96,8 +96,8 @@ export default function App() {
         <div className="toolbar">
           <SearchBar value={search} onChange={setSearch} placeholder="Search channels" />
           <button onClick={save} disabled={!loaded || !token}>Save</button>
+          <p className="status" role="status">{status}</p>
         </div>
-        <p className="status" role="status">{status}</p>
 
         <CountryFilter options={countryOptions} selected={countries} onToggle={toggleCountry} />
         <Settings repo={repo} onRepoChange={changeRepo} token={token} onTokenChange={changeToken} />
