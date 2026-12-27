@@ -5,12 +5,14 @@ import { fetchSelectedIds } from "./api/github.js";
 import parsePlaylist from "./utils/parsePlaylist.js";
 import ChannelList from "./components/ChannelList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
+import Settings from "./components/Settings.jsx";
 
 export default function App() {
 
   const [channels, setChannels] = useState([]);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(new Set());
+  const [token, setToken] = useState(() => localStorage.getItem("token") ?? "");
 
   useEffect(() => {
     fetchPlaylist().then(text => {
@@ -35,10 +37,16 @@ export default function App() {
     setSelected(next);
   }
 
+  function changeToken(value) {
+    setToken(value);
+    localStorage.setItem("token", value);
+  }
+
 
   return (
       <main>
       <h1>My IPTV</h1>
+        <Settings token={token} onChange={changeToken} />
         <SearchBar value={search} onChange={setSearch} />
         <ChannelList selected={selected} channels={visible} onToggle={toggleChannel} />
       </main>

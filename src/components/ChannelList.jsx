@@ -1,4 +1,7 @@
 export default function ChannelList({channels, selected, onToggle}) {
+    if (channels.length === 0) {
+        return <p>No channels found</p>;
+    }
     return (
         <ul>
             {channels.map((channel, index) => (
