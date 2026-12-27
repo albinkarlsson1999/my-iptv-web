@@ -13,6 +13,7 @@ export default function App() {
   const [channels, setChannels] = useState([]);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(new Set());
+  const [onlySelected, setOnlySelected] = useState(false);
   const [token, setToken] = useState(() => localStorage.getItem("token") ?? "");
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState("");
@@ -30,10 +31,15 @@ export default function App() {
     fetchCountries().then(setCountryList);
   }, [])
 
-  const visible = channels.filter((channel) =>
-      countries.has(channel.country) &&
-      channel.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const visible = channels.filter((channel) => {
+    const matchesSearch = channel.name.toLowerCase().includes(search.toLowerCase());
+    const matchesView = onlySelected
+        ? selected.has(channel.id)
+        : countries.has(channel.country);
+
+    return matchesSearch && matchesView;
+  });
+
   const available = new Set(channels.map((channel) => channel.country));
   const countryOptions = countryList.filter((country) => available.has(country.code));
 
@@ -85,8 +91,16 @@ export default function App() {
 
         <CountryFilter options={countryOptions} selected={countries} onToggle={toggleCountry} />
         <Settings token={token} onChange={changeToken} />
-
-        <p className="count">{visible.length} channels, {selected.size} selected</p>
+        <div className="view">
+          <p className="count">{visible.length} channels</p>
+          <button
+              className="secondary"
+              aria-pressed={onlySelected}
+              onClick={() => setOnlySelected(!onlySelected)}
+          >
+            Selected ({selected.size})
+          </button>
+        </div>
         <ChannelList selected={selected} channels={visible.slice(0, 200)} onToggle={toggleChannel} />
       </main>
   )

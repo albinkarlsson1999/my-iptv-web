@@ -144,3 +144,26 @@ li img {
   background: #777;
   object-fit: contain;
 }
+
+.view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+
+.view .count {
+  margin: 0;
+}
+
+.secondary {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.secondary[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
