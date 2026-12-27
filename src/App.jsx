@@ -71,6 +71,13 @@ export default function App() {
     localStorage.setItem("token", value);
   }
 
+  function changeRepo(value) {
+    setRepo(value);
+    localStorage.setItem("repo", value);
+    setLoaded(false);
+    setStatus("Reload the page to load this repository");
+  }
+
   async function save() {
     setStatus("Saving...")
     try {
@@ -93,7 +100,7 @@ export default function App() {
         <p className="status" role="status">{status}</p>
 
         <CountryFilter options={countryOptions} selected={countries} onToggle={toggleCountry} />
-        <Settings token={token} onChange={changeToken} />
+        <Settings repo={repo} onRepoChange={changeRepo} token={token} onTokenChange={changeToken} />
         <div className="view">
           <p className="count">{visible.length} channels</p>
           <button

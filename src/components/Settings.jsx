@@ -1,17 +1,27 @@
-export default function Settings({token, onChange}) {
+export default function Settings({ repo, onRepoChange, token, onTokenChange }) {
     return (
         <details>
             <summary>Settings</summary>
             <label>
+                Repository
+                <input
+                    type="text"
+                    name="repo"
+                    placeholder="username/my-iptv"
+                    value={repo}
+                    onChange={(event) => onRepoChange(event.target.value.trim())}
+                />
+            </label>
+            <label>
                 GitHub token
-                {<input
+                <input
                     type="password"
                     name="token"
-                    value={token}
                     autoComplete="off"
-                    onChange={(event) => onChange(event.target.value)}>
-                </input>}
+                    value={token}
+                    onChange={(event) => onTokenChange(event.target.value.trim())}
+                />
             </label>
         </details>
-    )
+    );
 }

@@ -41,7 +41,8 @@ main h1 {
 }
 
 input[type="search"],
-input[type="password"] {
+input[type="password"],
+input[type="text"]{
   box-sizing: border-box;
   width: 100%;
   padding: 12px;
@@ -166,4 +167,9 @@ li img {
 .secondary[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+details > label {
+  display: block;
+  margin-top: 8px;
 }
