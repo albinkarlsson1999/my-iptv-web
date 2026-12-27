@@ -4,6 +4,8 @@ Pick IPTV channels from [iptv-org](https://github.com/iptv-org/iptv) in your bro
 
 **[Open the app](https://albinkarlsson1999.github.io/my-iptv-web/)**
 
+You can also install the app on your phone from your browser's menu (for example "Add to Home Screen").
+
 ![Screenshot of the channel list](screenshot.png)
 
 ## Setup
