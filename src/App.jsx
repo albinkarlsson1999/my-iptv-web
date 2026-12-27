@@ -1,7 +1,7 @@
 import "./App.css"
 import { useEffect, useState } from "react";
 import { fetchPlaylist } from "./api/iptvOrg.js";
-import { fetchSelectedIds } from "./api/github.js";
+import { fetchSelectedIds, saveSelectedIds } from "./api/github.js";
 import parsePlaylist from "./utils/parsePlaylist.js";
 import ChannelList from "./components/ChannelList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
@@ -13,14 +13,18 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(new Set());
   const [token, setToken] = useState(() => localStorage.getItem("token") ?? "");
+  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     fetchPlaylist().then(text => {
       const all = parsePlaylist(text);
       setChannels(all.filter((channel) => channel.country === "SE"));
     });
-
-    fetchSelectedIds().then((ids) => setSelected(new Set(ids)));
+    fetchSelectedIds().then((ids) => {
+      setSelected(new Set(ids));
+      setLoaded(true);
+    });
   }, [])
 
   const visible = channels.filter((channel) =>
@@ -30,7 +34,7 @@ export default function App() {
   function toggleChannel(id) {
     const next = new Set(selected);
     if (next.has(id)) {
-      next.remove(id);
+      next.delete(id);
     } else {
       next.add(id);
     }
