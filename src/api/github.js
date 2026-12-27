@@ -1,9 +1,11 @@
+import {updateChannelsFile} from "../utils/channelsFile.js";
+
 const CHANNELS_URL = import.meta.env.VITE_CHANNELS_URL
-const API_URL = import.meta.env.GITHUB_API_URL
+const API_URL = import.meta.env.VITE_GITHUB_API_URL
 
 function headers(token) {
     return {
-        Accept: "application/vmd.github+json",
+        Accept: "application/vnd.github+json",
         Authorization: `Bearer ${token}`
     };
 }
@@ -11,7 +13,7 @@ function headers(token) {
 async function fetchFile(token) {
     const response = await fetch(API_URL, {headers: headers(token), cache: "no-store"});
     if (!response.ok) {
-        throw new Error('GitHub answered ${response.status}');
+        throw new Error(`GitHub answered ${response.status}`);
     }
     const file = await response.json();
 
