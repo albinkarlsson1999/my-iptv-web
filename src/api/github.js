@@ -28,3 +28,20 @@ export async function fetchSelectedIds() {
         .map((line) => line.trim())
         .filter((line) => line.length > 0 && !line.startsWith("#"))
 }
+
+export async function saveSelectedIds(selected, token) {
+    const file = await fetchFile(token)
+    const newText = updateChannelsFile(file.text, selected);
+
+    const response = await fetch(API_URL, {
+        method: 'PUT',
+        headers: headers(token),
+        body: JSON.stringify({
+            message: "Update channels",
+            content: btoa(newText),
+            sha: file.sha
+        }),
+    })
+
+    if (!response.ok) throw new Error (`Could not save (${response.status})`)
+}
