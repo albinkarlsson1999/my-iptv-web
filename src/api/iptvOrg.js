@@ -7,3 +7,13 @@ export async function fetchPlaylist() {
 
     return response.text();
 }
+
+export async function fetchCountries() {
+    const response = await fetch(`https://iptv-org.github.io/api/countries.json`);
+
+    if (!response.ok) {
+        throw new Error("Could not fetch countries!");
+    }
+
+    return response.json();
+}
