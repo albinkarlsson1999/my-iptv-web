@@ -75,13 +75,19 @@ export default function App() {
 
   return (
       <main>
-      <h1>My IPTV</h1>
+        <h1>My IPTV</h1>
+
+        <div className="toolbar">
+          <SearchBar value={search} onChange={setSearch} placeholder="Search channels" />
+          <button onClick={save} disabled={!loaded || !token}>Save</button>
+        </div>
+        <p className="status" role="status">{status}</p>
+
+        <CountryFilter options={countryOptions} selected={countries} onToggle={toggleCountry} />
         <Settings token={token} onChange={changeToken} />
-        <SearchBar value={search} onChange={setSearch} placeholder="Search channels" />
-        <CountryFilter options={countryOptions}  selected={countries} onToggle={toggleCountry} />/
-        <button onClick={save} disabled={!loaded || !token}>Save</button>
-        <p>{status}</p>
-        <ChannelList selected={selected} channels={visible.slice(0,200)} onToggle={toggleChannel} />
+
+        <p className="count">{visible.length} channels, {selected.size} selected</p>
+        <ChannelList selected={selected} channels={visible.slice(0, 200)} onToggle={toggleChannel} />
       </main>
   )
 }
