@@ -1,11 +1,12 @@
 import "./App.css"
 import { useEffect, useState } from "react";
-import { fetchPlaylist } from "./api/iptvOrg.js";
+import {fetchCountries, fetchPlaylist} from "./api/iptvOrg.js";
 import { fetchSelectedIds, saveSelectedIds } from "./api/github.js";
 import parsePlaylist from "./utils/parsePlaylist.js";
 import ChannelList from "./components/ChannelList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import Settings from "./components/Settings.jsx";
+import CountryFilter from "./components/CountryFilter.jsx";
 
 export default function App() {
 
@@ -16,6 +17,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState("");
   const [countries, setCountries] = useState(new Set(["SE"]));
+  const [countryList, setCountryList] = useState([]);
 
   useEffect(() => {
     fetchPlaylist().then(text => {
@@ -25,12 +27,15 @@ export default function App() {
       setSelected(new Set(ids));
       setLoaded(true);
     });
+    fetchCountries().then(setCountryList);
   }, [])
 
   const visible = channels.filter((channel) =>
       countries.has(channel.country) &&
       channel.name.toLowerCase().includes(search.toLowerCase())
   );
+  const available = new Set(channels.map((channel) => channel.country));
+  const countryOptions = countryList.filter((country) => available.has(country.code));
 
   function toggleChannel(id) {
     const next = new Set(selected);
@@ -40,6 +45,16 @@ export default function App() {
       next.add(id);
     }
     setSelected(next);
+  }
+
+  function toggleCountry(code) {
+    const next = new Set(countries);
+    if (next.has(code)) {
+      next.delete(code);
+    } else {
+      next.add(code);
+    }
+    setCountries(next);
   }
 
   function changeToken(value) {
@@ -62,7 +77,8 @@ export default function App() {
       <main>
       <h1>My IPTV</h1>
         <Settings token={token} onChange={changeToken} />
-        <SearchBar value={search} onChange={setSearch} />
+        <SearchBar value={search} onChange={setSearch} placeholder="Search channels" />
+        <CountryFilter options={countryOptions}  selected={countries} onToggle={toggleCountry} />/
         <button onClick={save} disabled={!loaded || !token}>Save</button>
         <p>{status}</p>
         <ChannelList selected={selected} channels={visible.slice(0,200)} onToggle={toggleChannel} />

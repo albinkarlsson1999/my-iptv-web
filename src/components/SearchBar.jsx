@@ -1,8 +1,9 @@
-export default function SearchBar({value, onChange}) {
+export default function SearchBar({value, onChange, placeholder}) {
     return (
         <input
             type="search"
-            placeholder="Search channels"
+            placeholder={placeholder}
+            aria-label={placeholder}
             value={value}
             onChange={(event) => onChange(event.target.value)}
             />

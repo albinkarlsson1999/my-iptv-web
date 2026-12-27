@@ -209,3 +209,8 @@ li img {
   border-radius: 6px;
   padding: 4px;
 }
+
+details ul {
+  max-height: 300px;
+  overflow-y: auto;
+}
